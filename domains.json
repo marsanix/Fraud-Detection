@@ -1,0 +1,43 @@
+{
+  "tokopedia": [
+    "tokopedia.com",
+    "tokopedia.co.id"
+  ],
+  "shopee": [
+    "shopee.com",
+    "shopee.co.id",
+    "shopee.com.my"
+  ],
+  "blibli": [
+    "blibli.com"
+  ],
+  "bukalapak": [
+    "bukalapak.com",
+    "buka.lapak.id"
+  ],
+  "gofood": [
+    "gofood.co.id",
+    "grabfood.id"
+  ],
+  "gopay": [
+    "gopay.co.id"
+  ],
+  "ovo": [
+    "ovo.id"
+  ],
+  "mandiri": [
+    "mandiri.co.id"
+  ],
+  "bca": [
+    "bca.co.id"
+  ],
+  "bni": [
+    "bni.co.id"
+  ],
+  "cimb": [
+    "cimb.com"
+  ],
+  "bank_central": [
+    "bankcentralasia.com"
+  ]
+}

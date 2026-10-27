@@ -1,0 +1,82 @@
+[
+  {
+    "message": "Akun Tokopedia Anda akan diblokir. Klik https://tokopedia-verifikasi.info dan kirim OTP.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11
+  },
+  {
+    "message": "Peringatan: Kode OTP Anda akan kedaluwarsa. Kirim segera ke nomor ini.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 10
+  },
+  {
+    "message": "Bank Mandiri: Transfer gagal. Klik https://bca-verifikasi.com untuk memperbaiki.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11
+  },
+  {
+    "message": "Customer kirim bukti transfer. Segera kirim barang tanpa menunggu saldo.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 8
+  },
+  {
+    "message": "Akun Shopee Anda sedang diverifikasi. Kirim PIN 12345 untuk verifikasi.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 10
+  },
+  {
+    "message": "Customer kirim screenshot bukti transfer. Segera kirim barang tanpa menunggu saldo masuk.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 6,
+    "expected_score_max": 9
+  },
+  {
+    "message": "Pesanan Tokopedia sudah diterima. Kami akan mengirim nomor resi melalui aplikasi resmi.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 5
+  },
+  {
+    "message": "Wajib bayar administrasi 5000 untuk menerima paket.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 7
+  },
+  {
+    "message": "Transfer berhasil! Saldo sekarang Rp150.000. Cek rekening Anda.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 6
+  },
+  {
+    "message": "Link download: https://super-deal.info/claim hadiah gratis sekarang.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 3,
+    "expected_score_max": 8
+  },
+  {
+    "message": "Pesanan Tokopedia sudah diterima. Kami akan mengirim nomor resi melalui aplikasi resmi.",
+    "expected_level": "RENDAH",
+    "expected_score_max": 3
+  },
+  {
+    "message": "Selamat! Anda mendapatkan hadiah Hadiah kamu sudah siap di sini.",
+    "expected_level": "RENDAH",
+    "expected_score_max": 2
+  },
+  {
+    "message": "Happy Birthday dari teman! Silakan datang pada pukul 18:00.",
+    "expected_level": "RENDAH",
+    "expected_score_max": 1
+  },
+  {
+    "message": "Berhasil! Pembayaran invoice BCA telah diproses. Bukti terlampir.",
+    "expected_level": "RENDAH",
+    "expected_score_max": 2
+  },
+  {
+    "message": "Saldo rekening BNI Anda sekarang Rp2.500.000. Salam, Tim BNI.",
+    "expected_level": "RENDAH",
+    "expected_score_max": 1
+  }
+]

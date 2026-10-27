@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection - Hermes Agent</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-secondary: #12121a;
+            --card: #1a1a24;
+            --border: #2a2a3a;
+            --fg: #e0e0e8;
+            --muted: #6a6a7a;
+            --accent-red: #ff5f57;
+            --accent-orange: #ffa502;
+            --accent-green: #5fa888;
+            --warning-yellow: #d4a502;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--fg); margin: 0; min-height: 100vh; line-height: 1.6; }
+        
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+        
+        h1 { font-size: 1.8rem; font-weight: 300; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+        
+        .subtitle { color: var(--muted); font-size: 0.9rem; }
+        
+        .app-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .results-card { display: none; margin-top: 1.5rem; }
+        
+        .risk-high { border-left: 4px solid var(--accent-red); }
+        .risk-medium { border-left: 4px solid var(--warning-yellow); }
+        .risk-low { border-left: 4px solid var(--accent-green); }
+        
+        .risk-level { font-size: 1.2rem; font-weight: 500; margin: 0.5rem 0; }
+        
+        .risk-level.low { color: var(--accent-green); }
+        .risk-level.medium { color: var(--warning-yellow); }
+        .risk-level.high { color: var(--accent-red); }
+        
+        .score { font-size: 1.5rem; font-weight: 400; color: var(--muted); }
+        
+        .score .number { font-size: 2.5rem; font-weight: 700; color: var(--fg); }
+        
+        .score .max { font-size: 0.6rem; color: var(--muted); vertical-align: super; }
+        
+        .indicator {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            font-size: 0.85rem;
+        }
+        
+        .recommendation {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            font-size: 0.85rem;
+            color: var(--fg);
+            line-height: 1.4;
+        }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.875rem 1rem;
+            color: var(--fg);
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 0.75rem;
+        }
+        
+        input[type="text"]:focus, textarea:focus { outline: none; border-color: #4a4a5a; }
+        
+        button {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        
+        button:hover { background: #3d9970; }
+        
+        button:disabled { background: var(--muted); cursor: not-allowed; }
+        
+        .loading { opacity: 0.7; pointer-events: none; }
+        
+        .error { color: var(--accent-red); background: rgba(255,95,87,0.1); border-color: var(--accent-red); }
+        
+        .success { color: var(--accent-green); background: rgba(95,168,136,0.1); border-color: var(--accent-green); }
+        
+        @media (max-width: 600px) { .container { padding: 1rem; } h1 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fraud Detection</h1>
+        <div class="subtitle">AI-powered scam & risk assessment for Hermes Agent</div>
+        
+        <div class="app-card">
+            <textarea id="messageInput" placeholder="Masukkan pesan yang mencurigaki, link, atau teks..."></textarea>
+            <button id="analyzeBtn">Analisis Risiko</button>
+        </div>
+        
+        <div class="results-card" id="resultsCard">
+            <div class="risk-level" id="riskLevel"></div>
+            <div class="score"><span class="number" id="riskScore">0</span>/<span class="max">20</span></div>
+            
+            <div id="indicatorsSection">
+                <strong>Indikator terdeteksi:</strong>
+                <div id="indicators"></div>
+            </div>
+            
+            <div id="recommendationsSection">
+                <strong>Rekomendasi:</strong>
+                <div id="recommendations"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const messageInput = document.getElementById('messageInput');
+        const resultsCard = document.getElementById('resultsCard');
+        const riskLevel = document.getElementById('riskLevel');
+        const riskScore = document.getElementById('riskScore');
+        const indicators = document.getElementById('indicators');
+        const recommendations = document.getElementById('recommendations');
+        
+        async function analyzeMessage() {
+            const message = messageInput.value.trim();
+            if (!message) { alert('Silakan masukkan pesan untuk dianalisis'); return; }
+            
+            analyzeBtn.classList.add('loading');
+            analyzeBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+                
+                const data = await response.json();
+                
+                if (!data.success) {
+                    showError(data.error || 'Terjadi kesalahan');
+                    return;
+                }
+                
+                showResults(data);
+                
+            } catch (error) {
+                showError('Gagal terhubung ke server: ' + error.message);
+            } finally {
+                analyzeBtn.classList.remove('loading');
+                analyzeBtn.disabled = false;
+            }
+        }
+        
+        function showResults(data) {
+            riskLevel.textContent = data.risk_level;
+            riskLevel.className = 'risk-level ' + data.risk_level.toLowerCase();
+            riskScore.textContent = data.risk_score;
+            
+            indicators.innerHTML = '';
+            if (data.indicators.length === 0) {
+                indicators.innerHTML = '<span>Tidak ada indikator scam terdeteksi</span>';
+            } else {
+                data.indicators.forEach(ind => {
+                    const div = document.createElement('div');
+                    div.className = 'indicator';
+                    div.innerHTML = '<span>' + ind.name + '</span> <span>(bobot: ' + ind.weight + ')</span>';
+                    indicators.appendChild(div);
+                });
+            }
+            
+            recommendations.innerHTML = '';
+            data.recommendations.forEach(rec => {
+                const div = document.createElement('div');
+                div.className = 'recommendation';
+                div.textContent = rec;
+                recommendations.appendChild(div);
+            });
+            
+            resultsCard.style.display = 'block';
+            messageInput.focus();
+        }
+        
+        function showError(msg) {
+            riskLevel.textContent = 'Error';
+            riskLevel.className = 'risk-level high';
+            riskScore.textContent = '---';
+            indicators.innerHTML = '<span>Analisis gagal</span>';
+            recommendations.innerHTML = '<div class="recommendation">' + msg + '</div>';
+            resultsCard.style.display = 'block';
+        }
+        
+        analyzeBtn.addEventListener('click', analyzeMessage);
+        messageInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') analyzeMessage(); });
+        messageInput.focus();
+    </script>
+</body>
+</html>
