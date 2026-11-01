@@ -14,7 +14,7 @@ Skill ini memberikan kemampuan untuk menganalisis pesan mencurigaki, mendeteksi 
 ## 2. Struktur Skill
 
 ```
-data/.hermes/skills/fraud-detection/
+data/.hermes/home/fraud-detection/
 ├── SKILL.md          -> Dokumentasi skill (50+ baris)
 ├── DESCRIPTION.md    -> Deskripsi kategori
 ├── analyze.py        -> Modul analyzer inti (938 karakter)
@@ -58,7 +58,7 @@ Analyzer menggunakan *pattern matching deterministik* tanpa dependency LLM/model
 
 ## 4. Hasil Test yang Baru Dikerjakan
 
-Tes dilakukan menggunakan perintah `hermes chat -s /data/.hermes/skills/fraud-detection -q "pesan"` dan diverifikasi melalui `python3 -c "from analyze import analyze"`.
+Tes dilakukan menggunakan perintah `hermes chat -s /opt/data/fraud-detection -q "pesan"` dan diverifikasi melalui `python3 -c "from analyze import analyze"`.
 
 ### Test Case 1: TINGGI (High Risk)
 ```
@@ -146,7 +146,7 @@ Skill **fraud-detection** berhasil dibuat dan diintegrasikan ke Hermes Agent den
 
 Skill ini dapat digunakan langsung melalui CLI:
 ```
-hermes -s /data/.hermes/skills/fraud-detection -q "pesan yang dicurigai"
+hermes -s /opt/data/fraud-detection -q "pesan yang dicurigai"
 ```
 
 Atau melalui Python API:
@@ -169,4 +169,4 @@ result = skill_execute("fraud-detection", {"message": "pesan"})
 
 **Proyek selesai dibangun dan diverifikasi pada:** Minggu, 25 Oktober 2026  
 **Aktif pada profile:** default  
-**Total file dibuat:** 10 file di `/data/.hermes/skills/fraud-detection/`
+**Total file dibuat:** 10 file di `/opt/data/fraud-detection/`

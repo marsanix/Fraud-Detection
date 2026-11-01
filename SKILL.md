@@ -1,7 +1,7 @@
 ---
 name: fraud-detection
 description: "AI Fraud Detection agent for scam & risk assessment."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -14,103 +14,111 @@ metadata:
 ---
 # Fraud Detection Skill
 
-Detect scams and assess risk in messages, URLs, and payment requests.
+Detect scams and assess risk in messages, URLs, and payment requests using deterministic
+pattern matching - no LLM calls, so the same input always yields the same score. Tuned for
+Indonesian UMKM contexts; it reports indicators and recommendations, it does not block anything
+on its own and never replaces human judgement.
+
+## Layout
+
+This `SKILL.md` is the Hermes manifest. Every script, data file, and doc lives in one project
+directory outside the skills tree:
+
+- Project root: `/opt/data/fraud-detection` (user home directory of the `hermes` account; this is
+  `$HOME` per `/etc/passwd`)
+- `/data/.hermes/skills/fraud-detection/SKILL.md` is a symlink to the project's `SKILL.md`, so the
+  skill loads normally while the manifest stays editable in the project.
+- Note: the shell's `$HOME` is overridden to `/data/.hermes/home` by Hermes, so `~/fraud-detection`
+  does NOT resolve here - always use the absolute path.
+
+| File | Purpose |
+|---|---|
+| `analyze.py` | Analyzer: `analyze(message) -> dict` (score, level, indicators, recommendations, masked_message) |
+| `domains.json` | Dictionary of legitimate brand domains |
+| `web_app.py` | Standalone web UI (stdlib `http.server`): serves `references/web-application.html` + `POST /analyze` |
+| `references/web-application.html` | Dark-theme browser UI |
+| `30_cases.json`, `test_all.py`, `test_case1.py`, `test_run.py` | Sample cases and verification |
+| `laporan_proyek.md`, `README.md` | Project report and quick start |
 
 ## When to Use
 
 - User sends a suspicious message and wants risk analysis
-- Need to verify if a link/URL is fraudulent
+- Need to verify whether a link/URL is fraudulent
 - User received a payment-related request that feels urgent/pressuring
 - Want to check if a domain/brand is being impersonated
-
-## What It Does
-
-- Analyzes message text for scam indicators using deterministic pattern matching
-- Evaluates URLs against known legitimate domains
-- Detects social engineering tactics (urgency, authority, OTP requests)
-- Provides risk score (0-20) with level (Rendah/Sedang/Tinggi)
-- Lists specific indicators that triggered the score
-- Recommends specific safety actions
-- PII sanitization before analysis
-- Consent-based optional storage
 
 ## Prerequisites
 
 - Hermes Agent installed
-- Skill directory at ~/.hermes/skills/fraud-detection/
-- domains.json containing known legitimate brand domains
-- 30_cases.json test cases (optional, for verification)
+- Project directory at `/opt/data/fraud-detection` (all files, no external deps beyond Python 3 stdlib)
+- `domains.json` next to `analyze.py` (loaded at import time)
 
 ## How to Run
 
+Always run from the project directory (or add it to `sys.path`), because `analyze.py` loads
+`domains.json` from its own folder:
+
 ```bash
-# From Hermes CLI, load the skill and analyze a message
+cd /opt/data/fraud-detection
+
+# Analyze one message
+python3 -c "from analyze import analyze; import json; print(json.dumps(analyze('Akun Tokopedia Anda akan diblokir. Klik https://tokopedia-verifikasi.info dan kirim OTP.'), ensure_ascii=False, indent=2))"
+
+# Web UI (stdlib server, no Flask needed)
+python3 web_app.py --port 5000
+# open http://127.0.0.1:5000
+```
+
+Through Hermes:
+
+```bash
 hermes -s /data/.hermes/skills/fraud-detection -q "Akun Tokopedia Anda akan diblokir. Klik https://tokopedia-verifikasi.info dan kirim OTP."
-
-# Or via Python API
-from hermes_tools import skill_execute
-result = skill_execute("fraud-detection", {"message": "your message here"})
 ```
-
-## Also Available: Web Application
-
-For a standalone web interface where users can submit messages/links and get instant fraud detection results displayed as responses, a Flask-based web application is provided.
-
-```bash
-# Run the web application
-cd /data/.hermes/skills/fraud-detection
-python3 ../fraud_web_app.py
-
-# Then open http://localhost:5000 in a browser
-# Submit text via the form to get risk analysis results
-```
-
-The web app uses the same deterministic pattern-matching analyzer from this skill, without LLM dependencies.
 
 ## Quick Reference
 
 | Command | Description |
 |---|---|
-| `hermes -s /data/.hermes/skills/fraud-detection -q "pesan"` | Analyze message for scam risk |
-| `hermes -s /data/.hermes/skills/fraud-detection` | Interactive mode |
-| Skill exports: risk_score, risk_level, indicators, recommendations | |
+| `cd /opt/data/fraud-detection && python3 test_all.py` | Verification suite (3 cases, asserts exact scores) |
+| `cd /opt/data/fraud-detection && python3 web_app.py --port 5000` | Web UI at http://127.0.0.1:5000 |
+| `curl -X POST http://127.0.0.1:5000/analyze -H 'Content-Type: application/json' -d '{"message":"kirim OTP ke https://bank-verifikasi.xyz"}'` | JSON API |
+| `hermes -s /data/.hermes/skills/fraud-detection -q "pesan"` | Analyze via Hermes |
+| Skill output keys: `risk_score`, `risk_level`, `indicators`, `recommendations`, `masked_message` | |
 
 ## Procedure
 
 1. User provides message text (may include URLs, OTP requests, urgent language)
-2. System performs PII sanitization - mask phone numbers, emails, account numbers
-3. URL inspection - check domains against domains.json kamus brand resmi
-4. Pattern matching for 5 indicator categories with fixed weights:
+2. PII sanitization - mask phone numbers, emails, account numbers, OTP codes, PINs
+3. URL inspection - extract domains and compare against `domains.json`
+4. Pattern matching across 5 indicator categories with fixed weights:
    - Permintaan kredensial (OTP, password, PIN): weight 5
    - Tekanan waktu / ancaman: weight 2
-   - Domain mencurigakan (TLD .info, .xyz): weight 3
+   - Domain mencurigakan (TLD `.info`, `.xyz`, `.top`, ...): weight 3
    - Domain mismatch (bukan domain resmi): weight 5
    - Manipulasi urgensi: weight 2
-5. Sum weights for total risk score (max 20)
-6. Determine risk level:
-   - 0-3: RENDAH
-   - 4-10: SEDANG
-   - 11-20: TINGGI
-7. Generate indicators list and recommendations
-8. Optionally store results with user consent
+5. Sum weights, capped at 20
+6. Risk level: 0-3 RENDAH, 4-10 SEDANG, 11-20 TINGGI
+7. Return indicators + recommendations; optionally store results only with explicit consent
 
 ## Pitfalls
 
-- **No LLM dependency** - scoring is deterministic, not model-based. This ensures consistent results.
-- **Indonesia-focused** - domain kamus and patterns target Indonesian UMKM contexts.
-- **PII always masked** - raw sensitive data never stored or logged.
+- **No LLM dependency** - scoring is deterministic; changing weights changes every past result, so update `test_all.py` in the same edit.
+- **Run from the project dir** - `analyze.py` reads `domains.json` relative to `__file__`; a stray copy elsewhere breaks imports.
+- **Indonesia-focused** - domain dictionary and keyword lists target Indonesian UMKM phrasing.
+- **PII always masked** - `masked_message` is what gets analysed and logged; raw sensitive data is never stored.
 - **Consent required** - saving results needs explicit user approval.
-- **Not a replacement for human judgment** - provides analysis, user makes final decision.
+- **Not a replacement for human judgement** - it reports indicators, the user decides.
+- **Manifest is a symlink by design** - `/data/.hermes/skills/fraud-detection/SKILL.md` points at `/opt/data/fraud-detection/SKILL.md`. Edit the project file (or use `skill_manage(action='patch')`, which follows the link); never replace the link with a copy, the two manifests drift. To relocate again, keep the skills dir real and repoint the link - see the `hermes-skill-project-layout` skill.
+- **Web UI binding** - `web_app.py` listens on `127.0.0.1` by default; use `--host 0.0.0.0` only on a trusted network.
 
 ## Verification
 
-Run the test suite:
 ```bash
-hermes skills test fraud-detection
+cd /opt/data/fraud-detection && python3 test_all.py
 ```
 
-Or manually test with known cases:
-- "Akun Tokopedia Anda akan diblokir. Klik https://tokopedia-verifikasi.info dan kirim OTP." → TINGGI (13)
-- "Pesanan Tokopedia sudah diterima. Kami akan mengirim nomor resi melalui aplikasi resmi." → RENDAH (0)
-- "Customer kirim screenshot bukti transfer. Segera kirim barang tanpa menunggu saldo masuk." → SEDANG (7)
-```
+Expected (`exit 0`):
+
+- "Akun Tokopedia Anda akan diblokir. Klik https://tokopedia-verifikasi.info dan kirim OTP." -> TINGGI (13)
+- "Pesanan Tokopedia sudah diterima. Kami akan mengirim nomor resi melalui aplikasi resmi." -> RENDAH (0)
+- "Customer kirim screenshot bukti transfer. Segera kirim barang tanpa menunggu saldo masuk." -> SEDANG (7)

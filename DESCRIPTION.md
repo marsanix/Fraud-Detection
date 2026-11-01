@@ -1,2 +1,1 @@
-Apple / macOS skills — tools that interact with the Mac desktop (Finder,
-native apps) or system features (accessibility, screenshots).
+Deterministic fraud/scam analysis project for the fraud-detection Hermes skill.
