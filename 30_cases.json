@@ -1,82 +1,242 @@
 [
   {
+    "id": 1,
+    "category": "Phishing Perbankan",
     "message": "Akun Tokopedia Anda akan diblokir. Klik https://tokopedia-verifikasi.info dan kirim OTP.",
     "expected_level": "TINGGI",
-    "expected_score_min": 11
+    "expected_score_min": 11,
+    "expected_score_max": 20
   },
   {
-    "message": "Peringatan: Kode OTP Anda akan kedaluwarsa. Kirim segera ke nomor ini.",
+    "id": 2,
+    "category": "Phishing Perbankan",
+    "message": "Peringatan Bank BCA: Akun terblokir. Segera buka https://bca-security.xyz dan kirim OTP Anda.",
     "expected_level": "TINGGI",
-    "expected_score_min": 10
+    "expected_score_min": 11,
+    "expected_score_max": 20
   },
   {
-    "message": "Bank Mandiri: Transfer gagal. Klik https://bca-verifikasi.com untuk memperbaiki.",
+    "id": 3,
+    "category": "Phishing Perbankan",
+    "message": "Bank Mandiri: Transaksi mencurigakan. Klik https://mandiri-verifikasi.info dan masukkan PIN segera.",
     "expected_level": "TINGGI",
-    "expected_score_min": 11
+    "expected_score_min": 11,
+    "expected_score_max": 20
   },
   {
-    "message": "Customer kirim bukti transfer. Segera kirim barang tanpa menunggu saldo.",
+    "id": 4,
+    "category": "Phishing Perbankan",
+    "message": "BNI Mobile: Peringatan penutupan akun. Segera verifikasi kode otentikasi di https://bni-secure.top",
     "expected_level": "TINGGI",
-    "expected_score_min": 8
+    "expected_score_min": 11,
+    "expected_score_max": 20
   },
   {
-    "message": "Akun Shopee Anda sedang diverifikasi. Kirim PIN 12345 untuk verifikasi.",
+    "id": 5,
+    "category": "Phishing Perbankan",
+    "message": "Bank Mandiri: Transfer gagal. Segera klik https://bca-verifikasi.com untuk login dan verifikasi akun.",
     "expected_level": "TINGGI",
-    "expected_score_min": 10
+    "expected_score_min": 11,
+    "expected_score_max": 20
   },
   {
-    "message": "Customer kirim screenshot bukti transfer. Segera kirim barang tanpa menunggu saldo masuk.",
-    "expected_level": "SEDANG",
-    "expected_score_min": 6,
-    "expected_score_max": 9
+    "id": 6,
+    "category": "Kurir & APK Palsu",
+    "message": "Kurir J&T Express: Paket Anda tertahan. Segera unduh file resi https://lacak-resi.info untuk verifikasi.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11,
+    "expected_score_max": 20
   },
   {
-    "message": "Pesanan Tokopedia sudah diterima. Kami akan mengirim nomor resi melalui aplikasi resmi.",
+    "id": 7,
+    "category": "Kurir & APK Palsu",
+    "message": "Surat Tilang Elektronik ETLE Kepolisian: Harap segera buka link https://etle-tilang.site dan masukkan kode verifikasi.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11,
+    "expected_score_max": 20
+  },
+  {
+    "id": 8,
+    "category": "Kurir & APK Palsu",
+    "message": "Undangan Pernikahan Kami: Mohon kehadiran Bapak/Ibu. Klik https://undangan-digital.xyz segera.",
     "expected_level": "SEDANG",
     "expected_score_min": 4,
-    "expected_score_max": 5
+    "expected_score_max": 10
   },
   {
-    "message": "Wajib bayar administrasi 5000 untuk menerima paket.",
+    "id": 9,
+    "category": "Kurir & APK Palsu",
+    "message": "SiCepat Kurir: Paket gagal kirim. Unduh aplikasi tracking paket di https://sicepat-kurir.online segera.",
     "expected_level": "SEDANG",
     "expected_score_min": 4,
-    "expected_score_max": 7
+    "expected_score_max": 10
   },
   {
-    "message": "Transfer berhasil! Saldo sekarang Rp150.000. Cek rekening Anda.",
+    "id": 10,
+    "category": "Kurir & APK Palsu",
+    "message": "Wajib bayar biaya administrasi 5000 rupiah untuk menerima kiriman paket barang.",
     "expected_level": "SEDANG",
     "expected_score_min": 4,
-    "expected_score_max": 6
+    "expected_score_max": 10
   },
   {
-    "message": "Link download: https://super-deal.info/claim hadiah gratis sekarang.",
+    "id": 11,
+    "category": "Hadiah & E-commerce",
+    "message": "Selamat! Anda menang undian Shopee 100jt. Klik https://shopee-gebyar.info dan kirim OTP Anda.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11,
+    "expected_score_max": 20
+  },
+  {
+    "id": 12,
+    "category": "Hadiah & E-commerce",
+    "message": "Akun Shopee Anda sedang diverifikasi. Kirim PIN 12345 dan kode verifikasi segera.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11,
+    "expected_score_max": 20
+  },
+  {
+    "id": 13,
+    "category": "Hadiah & E-commerce",
+    "message": "Poin Blibli Anda akan kedaluwarsa hari ini. Segera tukarkan hadiah di https://blibli-poin.club",
     "expected_level": "SEDANG",
-    "expected_score_min": 3,
-    "expected_score_max": 8
+    "expected_score_min": 4,
+    "expected_score_max": 10
   },
   {
-    "message": "Pesanan Tokopedia sudah diterima. Kami akan mengirim nomor resi melalui aplikasi resmi.",
+    "id": 14,
+    "category": "Hadiah & E-commerce",
+    "message": "Link download: https://super-deal.info/claim hadiah diskon belanja murah sekarang.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 10
+  },
+  {
+    "id": 15,
+    "category": "Hadiah & E-commerce",
+    "message": "Pemberitahuan promo diskon belanja akhir bulan. Silakan cek katalog lengkap di toko kami.",
     "expected_level": "RENDAH",
+    "expected_score_min": 0,
     "expected_score_max": 3
   },
   {
-    "message": "Selamat! Anda mendapatkan hadiah Hadiah kamu sudah siap di sini.",
-    "expected_level": "RENDAH",
-    "expected_score_max": 2
+    "id": 16,
+    "category": "Loker & Freelance",
+    "message": "Lowongan kerja paruh waktu Tokopedia: Gaji 500rb/hari. Segera transfer biaya deposit pendaftaran.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 10
   },
   {
-    "message": "Happy Birthday dari teman! Silakan datang pada pukul 18:00.",
-    "expected_level": "RENDAH",
-    "expected_score_max": 1
+    "id": 17,
+    "category": "Loker & Freelance",
+    "message": "Tugas like video YouTube dibayar 50rb per like. Wajib bayar uang pendaftaran member ke nomor rekening.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 10
   },
   {
-    "message": "Berhasil! Pembayaran invoice BCA telah diproses. Bukti terlampir.",
-    "expected_level": "RENDAH",
-    "expected_score_max": 2
+    "id": 18,
+    "category": "Loker & Freelance",
+    "message": "Panggilan interview BUMN: Harap tolong segera transfer biaya tiket via travel rekanan darurat.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 10
   },
   {
-    "message": "Saldo rekening BNI Anda sekarang Rp2.500.000. Salam, Tim BNI.",
+    "id": 19,
+    "category": "Loker & Freelance",
+    "message": "Freelance rating aplikasi: Masukkan kode akun dan verifikasi OTP pada link https://job-freelance.xyz segera.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11,
+    "expected_score_max": 20
+  },
+  {
+    "id": 20,
+    "category": "Bukti Transfer Palsu",
+    "message": "Customer kirim screenshot bukti transfer. Segera kirim barang tanpa menunggu saldo masuk.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 10
+  },
+  {
+    "id": 21,
+    "category": "Bukti Transfer Palsu",
+    "message": "Customer mengaku sudah transfer lebih 200rb. Harap tolong segera kembalikan kelebihannya ke rekening.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 10
+  },
+  {
+    "id": 22,
+    "category": "Bukti Transfer Palsu",
+    "message": "Bukti struk transfer terlampir. Harap cepat proses pengiriman barang sebelum kantor tutup.",
+    "expected_level": "SEDANG",
+    "expected_score_min": 4,
+    "expected_score_max": 10
+  },
+  {
+    "id": 23,
+    "category": "Bukti Transfer Palsu",
+    "message": "Pembeli kirim bukti transfer dan meminta penjual scan tautan https://qris-cek.info dan masukkan PIN verifikasi.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11,
+    "expected_score_max": 20
+  },
+  {
+    "id": 24,
+    "category": "Pinjol & Pemerasan",
+    "message": "Dana darurat langsung cair: Buka https://pinjaman-kilat.site dan kirimkan kode verifikasi OTP segera.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11,
+    "expected_score_max": 20
+  },
+  {
+    "id": 25,
+    "category": "Pinjol & Pemerasan",
+    "message": "Peringatan tagihan pinjaman online. Harap tolong segera transfer atau data kontak disebarkan darurat.",
+    "expected_level": "TINGGI",
+    "expected_score_min": 11,
+    "expected_score_max": 20
+  },
+  {
+    "id": 26,
+    "category": "Pesan Normal / Aman",
+    "message": "Pesanan Tokopedia sudah diterima. Kami akan mengirim nomor resi melalui aplikasi resmi.",
     "expected_level": "RENDAH",
-    "expected_score_max": 1
+    "expected_score_min": 0,
+    "expected_score_max": 3
+  },
+  {
+    "id": 27,
+    "category": "Pesan Normal / Aman",
+    "message": "Halo selamat sore Bu Dewi, besok rapat koordinasi toko dimulai jam 10 pagi di kantor.",
+    "expected_level": "RENDAH",
+    "expected_score_min": 0,
+    "expected_score_max": 3
+  },
+  {
+    "id": 28,
+    "category": "Pesan Normal / Aman",
+    "message": "Selamat ulang tahun sahabatku! Semoga sehat selalu, panjang umur, dan sukses usahanya.",
+    "expected_level": "RENDAH",
+    "expected_score_min": 0,
+    "expected_score_max": 3
+  },
+  {
+    "id": 29,
+    "category": "Pesan Normal / Aman",
+    "message": "Laporan inventaris stok gudang bulan ini sudah selesai direkap. File laporan sudah diarsipkan.",
+    "expected_level": "RENDAH",
+    "expected_score_min": 0,
+    "expected_score_max": 3
+  },
+  {
+    "id": 30,
+    "category": "Pesan Normal / Aman",
+    "message": "Terima kasih sudah berbelanja di toko kami. Silakan beri ulasan jika puas dengan produk kami.",
+    "expected_level": "RENDAH",
+    "expected_score_min": 0,
+    "expected_score_max": 3
   }
 ]

@@ -30,7 +30,7 @@ with open(DOMAINS_PATH, "r") as f:
 # PII masking patterns
 PII_PATTERNS = [
     (r"\b\d{3,4}-\d{3,4}-\d{3,4}\b", "[NOMOR_REKENING_N]"),  # No rek
-    (r"\b\d{2,3} \d{3,3} \d{3,3} \d{3,3}\b", "[NOMOR_HP_N]"),  # HP
+    (r"\b\d{2,4}(?:[ -]\d{3,4}){2,3}\b", "[NOMOR_HP_N]"),  # HP
     (r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", "[EMAIL_N]"),  # Email
     (r"\bOTP\s*\d{4,6}\b", "[OTP_N]"),  # Kode OTP
     (r"\b\d{4}\b", "[PIN_N]"),  # PIN (but careful not to match years)
