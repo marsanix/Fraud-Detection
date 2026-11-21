@@ -77,6 +77,7 @@ class Handler(BaseHTTPRequestHandler):
                     "risk_level": result["risk_level"],
                     "indicators": result["indicators"],
                     "recommendations": result["recommendations"],
+                    "masked_message": result["masked_message"],
                 },
                 ensure_ascii=False,
             ),

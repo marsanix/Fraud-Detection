@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fraud Detection - Hermes Agent</title>
+    <title>Raksana AI - Deteksi Penipuan</title>
     <style>
         :root {
             --bg: #0a0a0f;
@@ -112,14 +112,51 @@
         
         .success { color: var(--accent-green); background: rgba(95,168,136,0.1); border-color: var(--accent-green); }
         
+        .print-only { display: none; }
+
+        .print-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .print-btn:hover { background: var(--card); }
+
+        .masked-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            font-size: 0.85rem;
+            word-break: break-word;
+        }
+
+        @media print {
+            body { background: #fff; color: #000; }
+            .container { max-width: none; padding: 0; }
+            .app-card, .subtitle, .print-btn { display: none !important; }
+            .results-card { display: block !important; border: 1px solid #000; padding: 1rem; }
+            .print-only { display: block !important; }
+            .indicator, .recommendation, .masked-box { background: #fff; border: 1px solid #000; color: #000; }
+            .risk-level.low, .risk-level.medium, .risk-level.high { color: #000; }
+            .score .number, .score .max { color: #000; }
+        }
+
         @media (max-width: 600px) { .container { padding: 1rem; } h1 { font-size: 1.5rem; } }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Fraud Detection</h1>
-        <div class="subtitle">AI-powered scam & risk assessment for Hermes Agent</div>
-        
+        <h1>Raksana AI</h1>
+        <div class="subtitle">Deteksi penipuan & penasihat risiko untuk UMKM</div>
+
+        <div class="print-only" id="printHeader">
+            <h2>LEMBAR BUKTI HASIL ANALISIS RISIKO KEAMANAN SIBER</h2>
+            <div>Raksana AI — Sistem Deteksi Penipuan</div>
+            <div id="printTimestamp"></div>
+        </div>
+
         <div class="app-card">
             <textarea id="messageInput" placeholder="Masukkan pesan yang mencurigaki, link, atau teks..."></textarea>
             <button id="analyzeBtn">Analisis Risiko</button>
@@ -138,6 +175,18 @@
                 <strong>Rekomendasi:</strong>
                 <div id="recommendations"></div>
             </div>
+
+            <div id="maskedSection">
+                <strong>Pesan tersamarkan (PII):</strong>
+                <div class="masked-box" id="maskedMessage">-</div>
+            </div>
+
+            <button id="printBtn" class="print-btn">Cetak Lembar Bukti (PDF)</button>
+
+            <div class="print-only" id="printFooter">
+                <hr>
+                <small>Alat ini bersifat penasihat, bukan alat bukti. Data pribadi telah disamarkan sebelum analisis.</small>
+            </div>
         </div>
     </div>
 
@@ -149,6 +198,9 @@
         const riskScore = document.getElementById('riskScore');
         const indicators = document.getElementById('indicators');
         const recommendations = document.getElementById('recommendations');
+        const maskedMessage = document.getElementById('maskedMessage');
+        const printTimestamp = document.getElementById('printTimestamp');
+        const printBtn = document.getElementById('printBtn');
         
         async function analyzeMessage() {
             const message = messageInput.value.trim();
@@ -205,7 +257,11 @@
                 div.textContent = rec;
                 recommendations.appendChild(div);
             });
-            
+
+            maskedMessage.textContent = data.masked_message || '-';
+            printTimestamp.textContent = 'Waktu analisis: ' + new Date().toLocaleString('id-ID');
+            printBtn.style.display = 'block';
+
             resultsCard.style.display = 'block';
             messageInput.focus();
         }
@@ -216,10 +272,12 @@
             riskScore.textContent = '---';
             indicators.innerHTML = '<span>Analisis gagal</span>';
             recommendations.innerHTML = '<div class="recommendation">' + msg + '</div>';
+            printBtn.style.display = 'none';
             resultsCard.style.display = 'block';
         }
         
         analyzeBtn.addEventListener('click', analyzeMessage);
+        printBtn.addEventListener('click', () => window.print());
         messageInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') analyzeMessage(); });
         messageInput.focus();
     </script>
