@@ -39,8 +39,10 @@ fraud-detection/
 ├── web_app.py                       # web UI + API (stdlib http.server)
 ├── references/web-application.html  # UI browser
 ├── 30_cases.json                    # kumpulan kasus uji
-├── test_all.py                      # verifikasi (assert skor pasti)
+├── test_all.py                      # verifikasi 30 kasus (level + rentang skor)
 ├── test_case1.py, test_run.py       # contoh pemakaian
+├── telegram_bot.py                  # bot Telegram mandiri (stdlib)
+├── LICENSE                          # lisensi MIT
 ├── SKILL.md                         # manifest skill (symlink dari /data/.hermes/skills/fraud-detection)
 ├── laporan_proyek.md                # laporan proyek
 └── README.md

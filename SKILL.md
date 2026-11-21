@@ -79,7 +79,7 @@ hermes -s /data/.hermes/skills/fraud-detection -q "Akun Tokopedia Anda akan dibl
 
 | Command | Description |
 |---|---|
-| `cd /opt/data/fraud-detection && python3 test_all.py` | Verification suite (3 cases, asserts exact scores) |
+| `cd /opt/data/fraud-detection && python3 test_all.py` | Verification suite (30 cases, verifies level and score range) |
 | `cd /opt/data/fraud-detection && python3 web_app.py --port 5000` | Web UI at http://127.0.0.1:5000 |
 | `curl -X POST http://127.0.0.1:5000/analyze -H 'Content-Type: application/json' -d '{"message":"kirim OTP ke https://bank-verifikasi.xyz"}'` | JSON API |
 | `hermes -s /data/.hermes/skills/fraud-detection -q "pesan"` | Analyze via Hermes |
