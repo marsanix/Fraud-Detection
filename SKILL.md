@@ -17,7 +17,8 @@ metadata:
 Detect scams and assess risk in messages, URLs, and payment requests using deterministic
 pattern matching - no LLM calls, so the same input always yields the same score. Tuned for
 Indonesian UMKM contexts; it reports indicators and recommendations, it does not block anything
-on its own and never replaces human judgement.
+on its own and never replaces human judgement. The optional `narrative.py` layer uses Hermes only
+to rephrase results; it never changes the score.
 
 ## Layout
 
@@ -36,6 +37,7 @@ directory outside the skills tree:
 | `analyze.py` | Analyzer: `analyze(message) -> dict` (score, level, indicators, recommendations, masked_message) |
 | `domains.json` | Dictionary of legitimate brand domains |
 | `web_app.py` | Standalone web UI (stdlib `http.server`): serves `references/web-application.html` + `POST /analyze` |
+| `app.py`, `templates/`, `static/`, `narrative.py` | Flask UI + REST API for the public deployment (`/api/analyze`, `/api/health`, `/api/brands`) |
 | `references/web-application.html` | Dark-theme browser UI |
 | `30_cases.json`, `test_all.py`, `test_case1.py`, `test_run.py` | Sample cases and verification |
 | `laporan_proyek.md`, `README.md` | Project report and quick start |
